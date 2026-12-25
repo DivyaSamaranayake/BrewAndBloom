@@ -11,6 +11,7 @@ import Newsletter from './components/Newsletter'
 import Footer from './components/Footer'
 
 import Menu from './pages/Menu'
+import ProductDetails from './pages/ProductDetails'
 
 function Home() {
   return (
@@ -33,8 +34,9 @@ function App() {
         <Navbar />
 
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/menu" element={<Menu />} />
+           <Route path="/" element={<Home />} />
+           <Route path="/menu" element={<Menu />} />
+           <Route path="/product/:id" element={<ProductDetails />} />
         </Routes>
 
         <Footer />

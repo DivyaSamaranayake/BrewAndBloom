@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 
 const categories = [
@@ -201,11 +202,13 @@ function Menu() {
                   {/* Product Image */}
                   <div className="relative overflow-hidden h-64">
 
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    />
+                    <Link to={`/product/${product.id}`} className="block w-full h-full">
+                        <img
+                           src={product.image}
+                           alt={product.name}
+                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                    </Link>
 
                     {product.tag && (
                       <span className="absolute top-4 left-4 bg-[#F5EBDD] text-[#8B5934] text-xs px-4 py-2 rounded-full font-semibold">
@@ -222,9 +225,11 @@ function Menu() {
                       {product.category}
                     </p>
 
-                    <h3 className="font-serif text-xl text-[#241710] group-hover:text-[#B77945] transition-colors">
-                      {product.name}
-                    </h3>
+                    <Link to={`/product/${product.id}`}>
+                       <h3 className="font-serif text-xl text-[#241710] group-hover:text-[#B77945] transition-colors cursor-pointer">
+                       {product.name}
+                       </h3>
+                    </Link>
 
                     <p className="text-[#81756A] text-sm leading-6 mt-3 min-h-[48px]">
                       {product.description}
