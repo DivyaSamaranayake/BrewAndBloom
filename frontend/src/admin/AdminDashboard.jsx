@@ -1,9 +1,7 @@
 
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  LayoutDashboard,
   ShoppingBag,
   Coffee,
   Users,
@@ -15,18 +13,10 @@ import {
   CheckCircle,
   Truck,
   ArrowUpRight,
-  Menu,
-  X,
-  Bell,
-  Search,
-  Settings,
-  LogOut,
-  CalendarDays,
-  ChevronRight,
 } from 'lucide-react'
 
 function AdminDashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+ 
 
   const stats = [
     {
@@ -142,13 +132,7 @@ function AdminDashboard() {
 
   const maxSales = Math.max(...salesData.map((item) => item.amount))
 
-  const sidebarLinks = [
-    { name: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
-    { name: 'Products', icon: Coffee, path: '/admin/products' },
-    { name: 'Categories', icon: Package, path: '/admin/categories' },
-    { name: 'Orders', icon: ShoppingBag, path: '/admin/orders' },
-    { name: 'Customers', icon: Users, path: '/admin/customers' },
-  ]
+
 
   const getStatusStyle = (status) => {
     const styles = {
@@ -162,156 +146,7 @@ function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5F1] flex">
-
-      {/* Mobile Sidebar Overlay */}
-      {sidebarOpen && (
-        <div
-          onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-black/40 z-40 lg:hidden"
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 bg-[#241710] text-white flex flex-col transition-transform duration-300 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        }`}
-      >
-
-        <div className="h-24 flex items-center justify-between px-8 border-b border-white/10">
-
-          <Link to="/" className="font-serif text-2xl font-bold">
-            Brew <span className="text-[#D6A77C]">&</span> Bloom.
-          </Link>
-
-          <button
-            onClick={() => setSidebarOpen(false)}
-            className="lg:hidden text-white/70 hover:text-white"
-            aria-label="Close sidebar"
-          >
-            <X size={22} />
-          </button>
-
-        </div>
-
-        <div className="px-6 py-8">
-
-          <p className="text-[10px] uppercase tracking-[0.25em] text-white/40 font-semibold mb-5">
-            Main Menu
-          </p>
-
-          <nav className="space-y-2">
-
-            {sidebarLinks.map((item) => {
-              const Icon = item.icon
-
-              return (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-4 px-4 py-3.5 rounded-xl text-sm transition-colors ${
-                    item.name === 'Dashboard'
-                      ? 'bg-[#B77945] text-white'
-                      : 'text-white/65 hover:bg-white/10 hover:text-white'
-                  }`}
-                >
-                  <Icon size={19} />
-                  {item.name}
-                  {item.name === 'Dashboard' && (
-                    <ChevronRight size={16} className="ml-auto" />
-                  )}
-                </Link>
-              )
-            })}
-
-          </nav>
-
-        </div>
-
-        <div className="mt-auto p-6 border-t border-white/10">
-
-          <Link
-            to="/"
-            className="flex items-center gap-4 px-4 py-3 text-sm text-white/65 hover:text-white transition-colors"
-          >
-            <LogOut size={19} />
-            Back to Website
-          </Link>
-
-          <div className="mt-5 bg-white/5 rounded-2xl p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#B77945] flex items-center justify-center font-semibold">
-              A
-            </div>
-
-            <div>
-              <p className="text-sm font-medium">Administrator</p>
-              <p className="text-xs text-white/45">Store Manager</p>
-            </div>
-          </div>
-
-        </div>
-      </aside>
-
-      {/* Main Dashboard */}
-      <div className="flex-1 min-w-0">
-
-        {/* Top Navigation */}
-        <header className="h-20 bg-white border-b border-[#241710]/10 px-5 md:px-10 flex items-center justify-between sticky top-0 z-30">
-
-          <div className="flex items-center gap-4">
-
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden text-[#241710]"
-              aria-label="Open sidebar"
-            >
-              <Menu size={24} />
-            </button>
-
-            <div>
-              <h1 className="font-serif text-xl md:text-2xl text-[#241710]">
-                Dashboard
-              </h1>
-              <p className="text-xs text-[#8B7B70] hidden sm:block">
-                Welcome back! Here's what's happening today.
-              </p>
-            </div>
-
-          </div>
-
-          <div className="flex items-center gap-4">
-
-            <button className="hidden sm:flex items-center gap-2 border border-[#241710]/10 rounded-xl px-4 py-2.5 text-sm text-[#6B5B50]">
-              <CalendarDays size={17} />
-              Today
-            </button>
-
-            <button
-              aria-label="Search"
-              className="text-[#6B5B50] hover:text-[#B77945]"
-            >
-              <Search size={20} />
-            </button>
-
-            <button
-              aria-label="Notifications"
-              className="relative text-[#6B5B50] hover:text-[#B77945]"
-            >
-              <Bell size={20} />
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#B77945]" />
-            </button>
-
-            <div className="w-10 h-10 rounded-full bg-[#F5EBDD] flex items-center justify-center text-[#B77945] font-semibold">
-              A
-            </div>
-
-          </div>
-
-        </header>
-
-        <main className="p-5 md:p-10">
+  <main className="min-h-screen bg-[#F7F5F1] p-5 md:p-10">
 
           {/* Welcome Section */}
           <div className="flex flex-wrap justify-between items-center gap-4 mb-9">
@@ -685,10 +520,7 @@ function AdminDashboard() {
           </footer>
 
         </main>
-
-      </div>
-
-    </div>
+        
   )
 }
 
