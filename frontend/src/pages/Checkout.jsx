@@ -1,12 +1,13 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link , useNavigate } from 'react-router-dom'
 import { ArrowLeft, ShoppingBag, MapPin, CreditCard } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import toast from 'react-hot-toast'
 
 function Checkout() {
   const { cartItems, cartTotal } = useCart()
+  const navigate = useNavigate()
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -25,10 +26,19 @@ function Checkout() {
   }
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+  e.preventDefault()
 
-    toast.success('Your checkout details are ready! Order placement will be connected next.')
-  }
+  navigate('/order-confirmation', {
+    state: {
+      customer: formData,
+      items: cartItems,
+      subtotal: cartTotal,
+      deliveryFee: deliveryFee,
+      total: grandTotal,
+      paymentMethod: 'Cash on Delivery',
+    },
+  })
+}
 
   const deliveryFee = 350
   const grandTotal = cartTotal + deliveryFee
