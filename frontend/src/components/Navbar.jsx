@@ -47,12 +47,13 @@ function Navbar() {
             <Search size={20} />
           </button>
 
-          <button
+          <Link
+            to="/login"
             aria-label="Account"
             className="hover:text-[#B77945] transition-colors"
           >
             <User size={20} />
-          </button>
+          </Link>
 
           <Link
               to="/cart"
