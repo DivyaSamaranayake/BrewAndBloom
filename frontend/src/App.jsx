@@ -24,6 +24,7 @@ import MyAccount from './pages/MyAccount'
 
 import AdminDashboard from './admin/AdminDashboard'
 import AdminProducts from './admin/AdminProducts'
+import AdminCategories from './admin/AdminCategories'
 
 function Home() {
   return (
@@ -60,6 +61,7 @@ function App() {
             <Route path="/my-account" element={<MyAccount />} />
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/admin/categories" element={<AdminCategories />} />
           </Routes>
 
           <Footer />
