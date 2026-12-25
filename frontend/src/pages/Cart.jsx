@@ -213,12 +213,12 @@ function Cart() {
 
                 </div>
 
-                <button
-                  disabled
-                  className="w-full mt-8 bg-[#B77945]/50 text-white py-4 rounded-full font-medium cursor-not-allowed"
+                <Link
+                   to="/checkout"
+                   className="block w-full mt-8 bg-[#241710] text-white py-4 rounded-full font-medium text-center hover:bg-[#B77945] transition-colors"
                 >
-                  Checkout Coming Soon
-                </button>
+                   Proceed to Checkout
+                </Link>
 
                 <p className="text-center text-xs text-[#81756A] mt-5">
                   Freshly prepared with love.
