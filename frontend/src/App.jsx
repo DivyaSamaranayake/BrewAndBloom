@@ -22,6 +22,9 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import MyAccount from './pages/MyAccount'
 
+import AdminDashboard from './admin/AdminDashboard'
+import AdminProducts from './admin/AdminProducts'
+
 function Home() {
   return (
     <>
@@ -55,6 +58,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/my-account" element={<MyAccount />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/products" element={<AdminProducts />} />
           </Routes>
 
           <Footer />
