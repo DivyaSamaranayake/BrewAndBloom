@@ -1,0 +1,47 @@
+
+import { ShoppingBag, Menu, Search, User } from 'lucide-react'
+
+function Navbar() {
+  return (
+    <nav className="sticky top-0 z-50 bg-[#F5EBDD]/95 backdrop-blur-md border-b border-[#241710]/10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+
+        {/* Logo */}
+        <a href="/" className="font-serif text-2xl font-bold text-[#241710]">
+          Brew <span className="text-[#B77945]">&</span> Bloom.
+        </a>
+
+        {/* Navigation Links */}
+        <div className="hidden md:flex items-center gap-9 text-sm font-medium text-[#514237]">
+          <a href="/" className="hover:text-[#B77945] transition-colors">Home</a>
+          <a href="/menu" className="hover:text-[#B77945] transition-colors">Menu</a>
+          <a href="/shop" className="hover:text-[#B77945] transition-colors">Shop</a>
+          <a href="/about" className="hover:text-[#B77945] transition-colors">Our Story</a>
+          <a href="/contact" className="hover:text-[#B77945] transition-colors">Contact</a>
+        </div>
+
+        {/* Action Icons */}
+        <div className="flex items-center gap-5 text-[#241710]">
+          <button aria-label="Search" className="hover:text-[#B77945] transition-colors">
+            <Search size={20} />
+          </button>
+
+          <button aria-label="Account" className="hover:text-[#B77945] transition-colors">
+            <User size={20} />
+          </button>
+
+          <button aria-label="Shopping bag" className="hover:text-[#B77945] transition-colors">
+            <ShoppingBag size={20} />
+          </button>
+
+          <button aria-label="Open menu" className="md:hidden">
+            <Menu size={22} />
+          </button>
+        </div>
+
+      </div>
+    </nav>
+  )
+}
+
+export default Navbar
