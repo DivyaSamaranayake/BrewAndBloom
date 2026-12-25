@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { useCart } from '../context/CartContext'
 import toast from 'react-hot-toast'
 
 const categories = [
@@ -87,6 +88,7 @@ const products = [
 
 function Menu() {
   const [activeCategory, setActiveCategory] = useState('All')
+  const { addToCart } = useCart()
 
   const filteredProducts =
     activeCategory === 'All'
@@ -96,7 +98,8 @@ function Menu() {
         )
 
   const handleAddToCart = (product) => {
-    toast.success(`${product.name} added to your cart!`)
+      addToCart(product, 1, 'Medium')
+      toast.success(`${product.name} added to your cart!`)
   }
 
   return (

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ShoppingBag, Minus, Plus, ArrowLeft, Star } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { useCart } from '../context/CartContext'
 
 const products = [
   {
@@ -80,6 +81,7 @@ const sizes = [
 
 function ProductDetails() {
   const { id } = useParams()
+  const { addToCart } = useCart()
 
   const product = products.find(
     (item) => item.id === Number(id)
@@ -114,6 +116,8 @@ function ProductDetails() {
   const totalPrice = (product.price + currentSize.extra) * quantity
 
   const handleAddToCart = () => {
+    addToCart(product, quantity, selectedSize)
+    
     toast.success(`${quantity} ${product.name} added to your cart!`)
   }
 

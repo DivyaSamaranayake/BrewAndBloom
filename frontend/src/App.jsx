@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { CartProvider } from './context/CartContext'
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -12,6 +13,7 @@ import Footer from './components/Footer'
 
 import Menu from './pages/Menu'
 import ProductDetails from './pages/ProductDetails'
+import Cart from './pages/Cart'
 
 function Home() {
   return (
@@ -27,21 +29,24 @@ function Home() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-[#F5EBDD]">
-        <Toaster position="top-right" />
+    <CartProvider>
+      <BrowserRouter>
+        <div className="min-h-screen bg-[#F5EBDD]">
+          <Toaster position="top-right" />
 
-        <Navbar />
+          <Navbar />
 
-        <Routes>
-           <Route path="/" element={<Home />} />
-           <Route path="/menu" element={<Menu />} />
-           <Route path="/product/:id" element={<ProductDetails />} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
 
-        <Footer />
-      </div>
-    </BrowserRouter>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </CartProvider>
   )
 }
 
