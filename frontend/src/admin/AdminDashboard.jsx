@@ -20,40 +20,100 @@ function AdminDashboard() {
  
 const [selectedPeriod, setSelectedPeriod] = useState('This Week')
 
-  const stats = [
-    {
-      title: 'Total Revenue',
-      value: 'LKR 485,750',
-      change: '+12.5%',
-      positive: true,
-      icon: DollarSign,
-      bg: 'bg-[#F5EBDD]',
-    },
-    {
-      title: 'Total Orders',
-      value: '1,248',
-      change: '+8.2%',
-      positive: true,
-      icon: ShoppingBag,
-      bg: 'bg-blue-50',
-    },
-    {
-      title: 'Total Customers',
-      value: '856',
-      change: '+5.4%',
-      positive: true,
-      icon: Users,
-      bg: 'bg-green-50',
-    },
-    {
-      title: 'Products',
-      value: '48',
-      change: '-2.1%',
-      positive: false,
-      icon: Coffee,
-      bg: 'bg-orange-50',
-    },
-  ]
+  const statsByPeriod = {
+  Today: {
+    revenue: 'LKR 18,500',
+    orders: '42',
+    customers: '35',
+    products: '48',
+  },
+
+  'This Week': {
+    revenue: 'LKR 485,750',
+    orders: '1,248',
+    customers: '856',
+    products: '48',
+  },
+
+  'This Month': {
+    revenue: 'LKR 1,850,000',
+    orders: '4,820',
+    customers: '2,150',
+    products: '48',
+  },
+
+  'This Year': {
+    revenue: 'LKR 18,450,000',
+    orders: '48,250',
+    customers: '12,850',
+    products: '48',
+  },
+}
+
+const currentStats = statsByPeriod[selectedPeriod]
+const orderSummaryByPeriod = {
+  Today: {
+    pending: 3,
+    processing: 5,
+    delivered: 12,
+    outForDelivery: 2,
+  },
+  'This Week': {
+    pending: 24,
+    processing: 18,
+    delivered: 96,
+    outForDelivery: 12,
+  },
+  'This Month': {
+    pending: 85,
+    processing: 62,
+    delivered: 420,
+    outForDelivery: 35,
+  },
+  'This Year': {
+    pending: 320,
+    processing: 245,
+    delivered: 1850,
+    outForDelivery: 110,
+  },
+}
+
+const currentOrderSummary = orderSummaryByPeriod[selectedPeriod]
+
+const stats = [
+  {
+    title: 'Total Revenue',
+    value: currentStats.revenue,
+    change: '+12.5%',
+    positive: true,
+    icon: DollarSign,
+    bg: 'bg-[#F5EBDD]',
+  },
+  {
+    title: 'Total Orders',
+    value: currentStats.orders,
+    change: '+8.2%',
+    positive: true,
+    icon: ShoppingBag,
+    bg: 'bg-blue-50',
+  },
+  {
+    title: 'Total Customers',
+    value: currentStats.customers,
+    change: '+5.4%',
+    positive: true,
+    icon: Users,
+    bg: 'bg-green-50',
+  },
+  {
+    title: 'Products',
+    value: currentStats.products,
+    change: '-2.1%',
+    positive: false,
+    icon: Coffee,
+    bg: 'bg-orange-50',
+  },
+]
 
   const recentOrders = [
     {
@@ -316,7 +376,7 @@ const salesData = salesDataByPeriod[selectedPeriod]
                         animate={{ height: `${(item.amount / maxSales) * 100}%` }}
                         transition={{ duration: 0.8 }}
                         className={`w-full rounded-t-lg ${
-                          item.day === 'Sat'
+                          item.amount === maxSales
                             ? 'bg-[#B77945]'
                             : 'bg-[#E8D7C5]'
                         } hover:bg-[#B77945] transition-colors`}
@@ -336,7 +396,13 @@ const salesData = salesDataByPeriod[selectedPeriod]
 
               <div className="mt-6 flex items-center gap-2 text-sm text-green-600">
                 <TrendingUp size={17} />
-                <span>Sales performance is improving this week.</span>
+                {selectedPeriod === 'Today'
+                    ? "Today's sales performance is looking good."
+                    : selectedPeriod === 'This Week'
+                    ? "Your weekly sales performance overview."
+                    : selectedPeriod === 'This Month'
+                    ? "Your monthly sales performance overview."
+                    : "Your yearly sales performance overview."}
               </div>
 
             </div>
@@ -363,7 +429,7 @@ const salesData = salesDataByPeriod[selectedPeriod]
                   </div>
 
                   <span className="font-semibold text-[#241710]">
-                    24
+                    {currentOrderSummary.pending}
                   </span>
 
                 </div>
@@ -381,7 +447,7 @@ const salesData = salesDataByPeriod[selectedPeriod]
                   </div>
 
                   <span className="font-semibold text-[#241710]">
-                    18
+                    {currentOrderSummary.processing}
                   </span>
 
                 </div>
@@ -399,7 +465,7 @@ const salesData = salesDataByPeriod[selectedPeriod]
                   </div>
 
                   <span className="font-semibold text-[#241710]">
-                    96
+                    {currentOrderSummary.delivered}
                   </span>
 
                 </div>
@@ -417,7 +483,7 @@ const salesData = salesDataByPeriod[selectedPeriod]
                   </div>
 
                   <span className="font-semibold text-[#241710]">
-                    12
+                    {currentOrderSummary.outForDelivery}
                   </span>
 
                 </div>
