@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ShoppingBag,
@@ -17,6 +18,7 @@ import {
 
 function AdminDashboard() {
  
+const [selectedPeriod, setSelectedPeriod] = useState('This Week')
 
   const stats = [
     {
@@ -120,7 +122,18 @@ function AdminDashboard() {
     },
   ]
 
-  const salesData = [
+  const salesDataByPeriod = {
+  Today: [
+    { day: '8 AM', amount: 25 },
+    { day: '10 AM', amount: 45 },
+    { day: '12 PM', amount: 80 },
+    { day: '2 PM', amount: 60 },
+    { day: '4 PM', amount: 95 },
+    { day: '6 PM', amount: 70 },
+    { day: '8 PM', amount: 40 },
+  ],
+
+  'This Week': [
     { day: 'Mon', amount: 45 },
     { day: 'Tue', amount: 65 },
     { day: 'Wed', amount: 50 },
@@ -128,7 +141,28 @@ function AdminDashboard() {
     { day: 'Fri', amount: 70 },
     { day: 'Sat', amount: 100 },
     { day: 'Sun', amount: 80 },
-  ]
+  ],
+
+  'This Month': [
+    { day: 'Week 1', amount: 55 },
+    { day: 'Week 2', amount: 75 },
+    { day: 'Week 3', amount: 65 },
+    { day: 'Week 4', amount: 100 },
+  ],
+
+  'This Year': [
+    { day: 'Jan', amount: 45 },
+    { day: 'Feb', amount: 60 },
+    { day: 'Mar', amount: 55 },
+    { day: 'Apr', amount: 75 },
+    { day: 'May', amount: 85 },
+    { day: 'Jun', amount: 70 },
+    { day: 'Jul', amount: 95 },
+  ],
+}
+
+const salesData = salesDataByPeriod[selectedPeriod]
+
 
   const maxSales = Math.max(...salesData.map((item) => item.amount))
 
@@ -226,13 +260,44 @@ function AdminDashboard() {
                     Sales Overview
                   </h3>
                   <p className="text-xs text-[#8B7B70] mt-2">
-                    Weekly sales performance
+                       {selectedPeriod === 'Today'
+                           ? "Today's sales performance"
+                           : selectedPeriod === 'This Week'
+                           ? 'Weekly sales performance'
+                           : selectedPeriod === 'This Month'
+                           ? 'Monthly sales performance'
+                           : 'Yearly sales performance'}
                   </p>
                 </div>
 
-                <span className="text-xs font-medium text-[#B77945] bg-[#F5EBDD] px-3 py-2 rounded-lg">
-                  This Week
-                </span>
+                <div className="relative">
+                    <select
+                       value={selectedPeriod}
+                       onChange={(e) => setSelectedPeriod(e.target.value)}
+                       className="appearance-none bg-[#F5EBDD] border border-[#B77945]/30 text-[#241710] text-sm font-medium pl-4 pr-10 py-2.5 rounded-xl outline-none cursor-pointer hover:border-[#B77945] focus:ring-2 focus:ring-[#B77945]/20 transition-all duration-200"
+                    >
+                      <option value="Today">Today</option>
+                      <option value="This Week">This Week</option>
+                      <option value="This Month">This Month</option>
+                      <option value="This Year">This Year</option>
+                    </select>
+
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#B77945]">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                     <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </div>
+              </div>
 
               </div>
 
