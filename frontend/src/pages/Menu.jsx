@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import toast from 'react-hot-toast'
+import products from '../data/products'
 
 const categories = [
   'All',
@@ -11,80 +12,7 @@ const categories = [
   'Special Drinks',
 ]
 
-const products = [
-  {
-    id: 1,
-    name: 'Caramel Macchiato',
-    description: 'Rich espresso layered with creamy milk and caramel.',
-    price: 1250,
-    category: 'Hot Coffee',
-    image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=700',
-    tag: 'Bestseller',
-  },
-  {
-    id: 2,
-    name: 'Classic Cappuccino',
-    description: 'Smooth espresso topped with silky milk foam.',
-    price: 1100,
-    category: 'Hot Coffee',
-    image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=700',
-    tag: 'Popular',
-  },
-  {
-    id: 3,
-    name: 'Vanilla Latte',
-    description: 'A comforting latte with a delicate vanilla sweetness.',
-    price: 1200,
-    category: 'Hot Coffee',
-    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700',
-    tag: '',
-  },
-  {
-    id: 4,
-    name: 'Iced Caramel Latte',
-    description: 'Chilled espresso, fresh milk and caramel over ice.',
-    price: 1350,
-    category: 'Iced Coffee',
-    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700',
-    tag: 'Favourite',
-  },
-  {
-    id: 5,
-    name: 'Classic Iced Coffee',
-    description: 'A refreshing coffee experience served over ice.',
-    price: 1150,
-    category: 'Iced Coffee',
-    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700',
-    tag: '',
-  },
-  {
-    id: 6,
-    name: 'Iced Mocha',
-    description: 'Chocolate, espresso and milk blended into perfection.',
-    price: 1450,
-    category: 'Iced Coffee',
-    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700',
-    tag: '',
-  },
-  {
-    id: 7,
-    name: 'Brown Sugar Latte',
-    description: 'Espresso with brown sugar and a creamy finish.',
-    price: 1500,
-    category: 'Special Drinks',
-    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700',
-    tag: 'Special',
-  },
-  {
-    id: 8,
-    name: 'Chocolate Mocha',
-    description: 'A beautiful combination of coffee and rich chocolate.',
-    price: 1450,
-    category: 'Special Drinks',
-    image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700',
-    tag: '',
-  },
-]
+
 
 function Menu() {
   const [activeCategory, setActiveCategory] = useState('All')
