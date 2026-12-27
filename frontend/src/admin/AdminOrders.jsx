@@ -1,11 +1,12 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import {
   Search, Eye, X, Package, Clock, Truck,
   CheckCircle, XCircle, ShoppingBag,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const initialOrders = [
   {
@@ -95,6 +96,27 @@ function AdminOrders() {
   const [searchTerm, setSearchTerm] = useState('')
   const [activeFilter, setActiveFilter] = useState('All')
   const [selectedOrder, setSelectedOrder] = useState(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+  const selectedOrderId = location.state?.selectedOrderId
+
+  if (selectedOrderId) {
+    const matchingOrder = orders.find(
+      (order) => order.id === selectedOrderId
+    )
+
+    if (matchingOrder) {
+      setSelectedOrder(matchingOrder)
+    }
+
+    navigate(location.pathname, {
+      replace: true,
+      state: null,
+    })
+  }
+}, [location.state, location.pathname, orders, navigate])
 
   const filters = [
     'All',

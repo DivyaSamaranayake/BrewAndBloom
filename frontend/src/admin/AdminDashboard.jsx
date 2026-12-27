@@ -14,11 +14,13 @@ import {
   CheckCircle,
   Truck,
   ArrowUpRight,
+  X,
 } from 'lucide-react'
 
 function AdminDashboard() {
  
 const [selectedPeriod, setSelectedPeriod] = useState('This Week')
+const [selectedOrder, setSelectedOrder] = useState(null)
 
   const statsByPeriod = {
   Today: {
@@ -116,47 +118,47 @@ const stats = [
 ]
 
   const recentOrders = [
-    {
-      id: 'BB-10245',
-      customer: 'Alex Morgan',
-      product: 'Caramel Latte',
-      date: 'Dec 25, 2026',
-      amount: 1250,
-      status: 'Delivered',
-    },
-    {
-      id: 'BB-10244',
-      customer: 'Sarah Wilson',
-      product: 'Iced Mocha',
-      date: 'Dec 25, 2026',
-      amount: 1450,
-      status: 'Processing',
-    },
-    {
-      id: 'BB-10243',
-      customer: 'James Brown',
-      product: 'Cappuccino',
-      date: 'Dec 24, 2026',
-      amount: 950,
-      status: 'Pending',
-    },
-    {
-      id: 'BB-10242',
-      customer: 'Emily Davis',
-      product: 'Vanilla Cold Brew',
-      date: 'Dec 24, 2026',
-      amount: 1350,
-      status: 'Delivered',
-    },
-    {
-      id: 'BB-10241',
-      customer: 'Daniel Smith',
-      product: 'Americano',
-      date: 'Dec 23, 2026',
-      amount: 850,
-      status: 'Cancelled',
-    },
-  ]
+  {
+    id: 'BB-100245',
+    customer: 'Alex Morgan',
+    product: 'Caramel Latte',
+    date: 'Dec 20, 2026',
+    amount: 3500,
+    status: 'Delivered',
+  },
+  {
+    id: 'BB-100246',
+    customer: 'Sarah Johnson',
+    product: 'Cappuccino',
+    date: 'Dec 21, 2026',
+    amount: 2050,
+    status: 'Processing',
+  },
+  {
+    id: 'BB-100247',
+    customer: 'Daniel Smith',
+    product: 'Vanilla Cold Brew',
+    date: 'Dec 22, 2026',
+    amount: 2150,
+    status: 'Pending',
+  },
+  {
+    id: 'BB-100248',
+    customer: 'Emily Wilson',
+    product: 'Special Matcha Latte',
+    date: 'Dec 23, 2026',
+    amount: 2750,
+    status: 'Shipped',
+  },
+  {
+    id: 'BB-100249',
+    customer: 'Michael Brown',
+    product: 'Iced Mocha',
+    date: 'Dec 24, 2026',
+    amount: 1400,
+    status: 'Cancelled',
+  },
+]
 
   const popularProducts = [
     {
@@ -544,7 +546,11 @@ const salesData = salesDataByPeriod[selectedPeriod]
                 <tbody className="divide-y divide-[#241710]/5">
 
                   {recentOrders.map((order) => (
-                    <tr key={order.id} className="hover:bg-[#F7F5F1]/70 transition-colors">
+                    <tr
+                      key={order.id}
+                      onClick={() => setSelectedOrder(order)}
+                      className="hover:bg-[#F7F5F1]/70 transition-colors cursor-pointer"
+                    >
 
                       <td className="px-8 py-5 text-sm font-semibold text-[#B77945]">
                         {order.id}
@@ -646,9 +652,248 @@ const salesData = salesDataByPeriod[selectedPeriod]
 
           </div>
 
+
+{/* Recent Activity */}
+<div className="mt-12 mb-10">
+
+  <div className="mb-6">
+    <h3 className="font-serif text-2xl text-[#241710]">
+      Recent Activity
+    </h3>
+    <p className="text-sm text-[#8B7B70] mt-2">
+      Keep track of the latest activities in your store.
+    </p>
+  </div>
+
+  <div className="bg-white rounded-2xl border border-[#241710]/5 shadow-sm divide-y divide-[#241710]/5">
+
+    {/* Activity 1 */}
+    <div className="p-5 flex items-center gap-4 hover:bg-[#FDFBF8] transition-colors">
+      <div className="w-11 h-11 rounded-full bg-[#B77945]/10 text-[#B77945] flex items-center justify-center shrink-0">
+        <ShoppingBag size={20} />
+      </div>
+      <div className="flex-1">
+        <p className="text-sm font-semibold text-[#241710]">
+          New order received
+        </p>
+        <p className="text-xs text-[#8B7B70] mt-1">
+          Order BB-100250 was placed by a new customer.
+        </p>
+      </div>
+      <span className="text-xs text-[#A3988F] whitespace-nowrap">
+        5 min ago
+      </span>
+    </div>
+
+    {/* Activity 2 */}
+    <div className="p-5 flex items-center gap-4 hover:bg-[#FDFBF8] transition-colors">
+      <div className="w-11 h-11 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+        <Coffee size={20} />
+      </div>
+      <div className="flex-1">
+        <p className="text-sm font-semibold text-[#241710]">
+          Product information updated
+        </p>
+        <p className="text-xs text-[#8B7B70] mt-1">
+          Caramel Latte product details were updated.
+        </p>
+      </div>
+      <span className="text-xs text-[#A3988F] whitespace-nowrap">
+        30 min ago
+      </span>
+    </div>
+
+    {/* Activity 3 */}
+    <div className="p-5 flex items-center gap-4 hover:bg-[#FDFBF8] transition-colors">
+      <div className="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+        <Users size={20} />
+      </div>
+      <div className="flex-1">
+        <p className="text-sm font-semibold text-[#241710]">
+          New customer registered
+        </p>
+        <p className="text-xs text-[#8B7B70] mt-1">
+          A new customer joined Brew & Bloom.
+        </p>
+      </div>
+      <span className="text-xs text-[#A3988F] whitespace-nowrap">
+        1 hour ago
+      </span>
+    </div>
+
+    {/* Activity 4 */}
+    <div className="p-5 flex items-center gap-4 hover:bg-[#FDFBF8] transition-colors">
+      <div className="w-11 h-11 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+        <Package size={20} />
+      </div>
+      <div className="flex-1">
+        <p className="text-sm font-semibold text-[#241710]">
+          Order status updated
+        </p>
+        <p className="text-xs text-[#8B7B70] mt-1">
+          Order BB-100248 was marked as Shipped.
+        </p>
+      </div>
+      <span className="text-xs text-[#A3988F] whitespace-nowrap">
+        2 hours ago
+      </span>
+    </div>
+
+  </div>
+</div>
+
+
+
+        {/* Quick Actions */}
+          <div className="mt-16 mb-10">
+
+          <div className="mb-6">
+           <h3 className="font-serif text-2xl text-[#241710]">
+             Quick Actions
+           </h3>
+           <p className="text-sm text-[#8B7B70] mt-2">
+             Quickly access important store management features.
+           </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <Link
+            to="/admin/products"
+            className="bg-white p-6 rounded-2xl border border-[#241710]/5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group"
+          >
+             <Coffee size={25} className="text-[#B77945] mb-4" />
+             <h4 className="font-semibold text-[#241710]">
+               Add New Product
+             </h4>
+             <p className="text-xs text-[#8B7B70] mt-2">
+               Create and manage coffee products.
+             </p>
+          </Link>
+
+          <Link
+             to="/admin/orders"
+             className="bg-white p-6 rounded-2xl border border-[#241710]/5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group"
+          >
+             <ShoppingBag size={25} className="text-[#B77945] mb-4" />
+             <h4 className="font-semibold text-[#241710]">
+               Manage Orders
+             </h4>
+             <p className="text-xs text-[#8B7B70] mt-2">
+               Review and update customer orders.
+             </p>
+          </Link>
+
+          <Link
+            to="/admin/customers"
+            className="bg-white p-6 rounded-2xl border border-[#241710]/5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group"
+          >
+            <Users size={25} className="text-[#B77945] mb-4" />
+            <h4 className="font-semibold text-[#241710]">
+               Manage Customers
+            </h4>
+            <p className="text-xs text-[#8B7B70] mt-2">
+               View and manage customer accounts.
+            </p>
+          </Link>
+
+          <Link
+             to="/admin/reports"
+             className="bg-white p-6 rounded-2xl border border-[#241710]/5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group"
+          >
+            <TrendingUp size={25} className="text-[#B77945] mb-4" />
+            <h4 className="font-semibold text-[#241710]">
+              Sales Reports
+            </h4>
+            <p className="text-xs text-[#8B7B70] mt-2">
+              Explore store performance and sales.
+            </p>
+          </Link>
+
+        </div>
+      </div>
+
+
+
           <footer className="text-center text-xs text-[#A3988F] mt-10">
-            © 2026 Brew & Bloom. Admin Dashboard.
+              © 2026 Brew & Bloom. Admin Dashboard.
           </footer>
+
+          {/* Order Details Modal */}
+          {selectedOrder && (
+             <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 py-8 overflow-y-auto">
+
+             <div className="my-auto w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
+
+             <div className="flex items-center justify-between mb-6">
+             <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#B77945]">
+                    Order Details
+                  </p>
+                  <h2 className="text-2xl font-serif text-[#241710] mt-2">
+                    {selectedOrder.id}
+                  </h2>
+             </div>
+
+             <button
+                 onClick={() => setSelectedOrder(null)}
+                 className="rounded-full p-2 text-[#75685F] hover:bg-[#F5EBDD]"
+            >
+              <X size={21} />
+            </button>
+            </div>
+
+              <div className="space-y-4 rounded-xl bg-[#FDFBF8] p-5">
+
+            <div>
+                <p className="text-xs text-[#9A8D82]">Customer</p>
+                <p className="font-semibold text-[#241710]">
+                  {selectedOrder.customer}
+                </p>
+            </div>
+
+            <div>
+                 <p className="text-xs text-[#9A8D82]">Product</p>
+                 <p className="font-semibold text-[#241710]">
+                    {selectedOrder.product}
+                 </p>
+            </div>
+
+            <div>
+                 <p className="text-xs text-[#9A8D82]">Order Date</p>
+                 <p className="font-semibold text-[#241710]">
+                     {selectedOrder.date}
+                 </p>
+            </div>
+
+            <div>
+                 <p className="text-xs text-[#9A8D82]">Amount</p>
+                 <p className="font-semibold text-[#241710]">
+                    LKR {selectedOrder.amount.toLocaleString()}
+                 </p>
+            </div>
+
+            <div>
+                  <p className="text-xs text-[#9A8D82]">Order Status</p>
+                  <span className={`inline-block mt-2 text-xs font-semibold px-3 py-2 rounded-full ${getStatusStyle(selectedOrder.status)}`}>
+                     {selectedOrder.status}
+                  </span>
+            </div>
+
+            </div>
+
+            <button
+                 onClick={() => setSelectedOrder(null)}
+                 className="mt-6 w-full rounded-full bg-[#241710] py-3 text-sm font-semibold text-white hover:bg-[#B77945] transition-colors"
+            >
+                 Close Details
+            </button>
+
+            </div>
+            </div>
+      )}
+
+
 
         </main>
         
