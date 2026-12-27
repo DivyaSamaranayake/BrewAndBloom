@@ -67,6 +67,10 @@ function AdminReports() {
 
   const currentData = salesData[period]
   const maxRevenue = Math.max(...currentData.map((item) => item.revenue))
+  const totalPeriodRevenue = currentData.reduce(
+    (total, item) => total + item.revenue,
+    0
+  )
 
   const handleExport = () => {
     window.print()
@@ -76,36 +80,30 @@ function AdminReports() {
   const formatCurrency = (amount) =>
     `LKR ${amount.toLocaleString('en-US')}`
 
-  const stats = [
-    {
-      title: 'Total Revenue',
-      value: 'LKR 485,200',
-      change: '+12.5%',
-      icon: DollarSign,
-      positive: true,
-    },
-    {
-      title: 'Total Orders',
-      value: '1,248',
-      change: '+8.2%',
-      icon: ShoppingBag,
-      positive: true,
-    },
-    {
-      title: 'Total Customers',
-      value: '856',
-      change: '+5.4%',
-      icon: Users,
-      positive: true,
-    },
-    {
-      title: 'Average Order Value',
-      value: 'LKR 2,450',
-      change: '-2.1%',
-      icon: TrendingUp,
-      positive: false,
-    },
-  ]
+  
+const statsByPeriod = {
+  Weekly: [
+    { title: 'Total Revenue', value: 'LKR 162,900', change: '+12.5%', icon: DollarSign, positive: true },
+    { title: 'Total Orders', value: '186', change: '+8.2%', icon: ShoppingBag, positive: true },
+    { title: 'Total Customers', value: '142', change: '+5.4%', icon: Users, positive: true },
+    { title: 'Average Order Value', value: 'LKR 876', change: '-2.1%', icon: TrendingUp, positive: false },
+  ],
+  Monthly: [
+    { title: 'Total Revenue', value: 'LKR 430,000', change: '+15.8%', icon: DollarSign, positive: true },
+    { title: 'Total Orders', value: '512', change: '+11.3%', icon: ShoppingBag, positive: true },
+    { title: 'Total Customers', value: '386', change: '+9.6%', icon: Users, positive: true },
+    { title: 'Average Order Value', value: 'LKR 840', change: '+3.2%', icon: TrendingUp, positive: true },
+  ],
+  Yearly: [
+    { title: 'Total Revenue', value: 'LKR 5,145,000', change: '+22.4%', icon: DollarSign, positive: true },
+    { title: 'Total Orders', value: '6,240', change: '+18.7%', icon: ShoppingBag, positive: true },
+    { title: 'Total Customers', value: '2,856', change: '+14.2%', icon: Users, positive: true },
+    { title: 'Average Order Value', value: 'LKR 825', change: '+4.1%', icon: TrendingUp, positive: true },
+  ],
+}
+
+const stats = statsByPeriod[period]
+
 
   return (
     <div className="min-h-screen bg-[#F5EBDD] p-4 md:p-8">
@@ -127,10 +125,10 @@ function AdminReports() {
 
           <button
             onClick={handleExport}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#241710] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#B77945]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#241710] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:bg-[#B77945] hover:shadow-lg"
           >
-            <Download size={18} />
-            Export Report
+            <FileText size={18} />
+              Export as PDF
           </button>
         </div>
 
@@ -173,11 +171,32 @@ function AdminReports() {
         <div className="mb-8 rounded-2xl border border-[#241710]/10 bg-white p-5 shadow-sm md:p-7">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-xl font-bold text-[#241710]">
-                Revenue Overview
-              </h2>
+              <div>
+  <h2 className="text-xl font-bold text-[#241710]">
+    Revenue Overview
+  </h2>
+
+  <div className="mt-2 flex flex-wrap items-center gap-3">
+  <p className="text-lg font-bold text-[#B77945]">
+    {formatCurrency(totalPeriodRevenue)}
+  </p>
+
+  <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+    <TrendingUp size={13} />
+    {period === 'Weekly' ? '+12.5%' : period === 'Monthly' ? '+15.8%' : '+22.4%'}
+  </span>
+
+  <span className="text-xs text-[#81766D]">
+    Total {period} Revenue
+  </span>
+</div>
+</div>
               <p className="mt-1 text-sm text-[#81766D]">
-                Revenue performance across different periods
+                 {period === 'Weekly'
+                 ? 'Daily revenue performance for this week'
+                 : period === 'Monthly'
+                ? 'Weekly revenue performance for this month'
+                : 'Monthly revenue performance for this year'}
               </p>
             </div>
 
@@ -214,8 +233,12 @@ function AdminReports() {
                     height: `${(item.revenue / maxRevenue) * 75}%`,
                   }}
                   transition={{ duration: 0.6 }}
-                  title={formatCurrency(item.revenue)}
-                  className="w-full max-w-14 rounded-t-lg bg-[#B77945] transition-colors hover:bg-[#63734B]"
+                  title={`${item.day}: ${formatCurrency(item.revenue)}`}
+                  className={`w-full max-w-14 rounded-t-lg transition-colors duration-300 hover:bg-[#63734B] ${
+                    item.revenue === maxRevenue
+                      ? 'bg-[#63734B]'
+                      : 'bg-[#B77945]'
+                  }`}
                 />
 
                 <span className="whitespace-nowrap text-[10px] text-[#6B625B] sm:text-xs">
@@ -236,7 +259,9 @@ function AdminReports() {
               </div>
               <div>
                 <h2 className="font-bold text-[#241710]">Top Selling Products</h2>
-                <p className="text-xs text-[#81766D]">Best performing products</p>
+                <p className="text-xs text-[#81766D]">
+                   Best performing products · {topProducts.reduce((total, product) => total + product.sold, 0).toLocaleString()} items sold
+                </p>
               </div>
             </div>
 
@@ -263,14 +288,29 @@ function AdminReports() {
                     </span>
                   </div>
 
-                  <div className="h-2 overflow-hidden rounded-full bg-[#F5EBDD]">
-                    <div
-                      className="h-full rounded-full bg-[#B77945]"
-                      style={{
-                        width: `${(product.sold / topProducts[0].sold) * 100}%`,
-                      }}
-                    />
-                  </div>
+                  
+<div>
+  <div className="mb-2 flex items-center justify-between">
+    <span className="text-xs text-[#81766D]">
+      Sales performance
+    </span>
+    <span className="text-xs font-semibold text-[#B77945]">
+      {Math.round((product.sold / topProducts[0].sold) * 100)}%
+    </span>
+  </div>
+
+  <div className="h-2 overflow-hidden rounded-full bg-[#F5EBDD]">
+    <motion.div
+      initial={{ width: 0 }}
+      animate={{
+        width: `${(product.sold / topProducts[0].sold) * 100}%`,
+      }}
+      transition={{ duration: 0.7 }}
+      className="h-full rounded-full bg-[#B77945]"
+    />
+  </div>
+</div>
+
                 </div>
               ))}
             </div>
@@ -284,7 +324,11 @@ function AdminReports() {
               </div>
               <div>
                 <h2 className="font-bold text-[#241710]">Recent Sales</h2>
-                <p className="text-xs text-[#81766D]">Latest customer transactions</p>
+                <p className="text-xs text-[#81766D]">
+                      Latest transactions · Total {formatCurrency(
+                      recentSales.reduce((total, sale) => total + sale.amount, 0)
+                    )}
+                </p>
               </div>
             </div>
 
@@ -307,19 +351,59 @@ function AdminReports() {
                     <p className="text-sm font-bold text-[#241710]">
                       {formatCurrency(sale.amount)}
                     </p>
-                    <span className={`text-xs font-semibold ${
-                      sale.status === 'Completed'
-                        ? 'text-green-700'
-                        : 'text-orange-600'
+                    
+                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                    sale.status === 'Completed'
+                      ? 'bg-green-50 text-green-700'
+                      : 'bg-orange-50 text-orange-700'
                     }`}>
-                      {sale.status}
-                    </span>
+                    {sale.status}
+                  </span>
+
                   </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
+
+
+{/* Sales Performance Summary */}
+<div className="mb-8 rounded-2xl border border-[#241710]/10 bg-white p-6 shadow-sm">
+  <h2 className="mb-2 text-xl font-bold text-[#241710]">
+    Sales Performance Summary
+  </h2>
+
+  <p className="mb-5 text-sm text-[#81766D]">
+    Overview of your store performance for the selected {period.toLowerCase()} period.
+  </p>
+
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div className="rounded-xl bg-[#F5EBDD] p-4">
+      <p className="text-xs text-[#81766D]">Selected Period</p>
+      <p className="mt-2 text-lg font-bold text-[#241710]">
+        {period}
+      </p>
+    </div>
+
+    <div className="rounded-xl bg-[#F5EBDD] p-4">
+      <p className="text-xs text-[#81766D]">Total Revenue</p>
+      <p className="mt-2 text-lg font-bold text-[#241710]">
+        {formatCurrency(totalPeriodRevenue)}
+      </p>
+    </div>
+
+    <div className="rounded-xl bg-[#F5EBDD] p-4">
+      <p className="text-xs text-[#81766D]">Items Sold</p>
+      <p className="mt-2 text-lg font-bold text-[#241710]">
+        {topProducts.reduce((total, product) => total + product.sold, 0).toLocaleString()}
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
 
         {/* Report Information */}
         <div className="flex items-start gap-3 rounded-2xl border border-[#B77945]/20 bg-[#B77945]/10 p-5">
