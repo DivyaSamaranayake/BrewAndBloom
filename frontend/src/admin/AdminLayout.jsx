@@ -15,6 +15,7 @@ import {
   Bell,
   UserCircle,
   ChevronDown,
+  Search,
 } from 'lucide-react'
 
 function AdminLayout({ children }) {
@@ -22,6 +23,8 @@ function AdminLayout({ children }) {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const location = useLocation()
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
 
   const sidebarLinks = [
     { name: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
@@ -214,10 +217,75 @@ function AdminLayout({ children }) {
 </div>
   </div>
 
+  
+{/* Header Actions */}
+<div className="flex items-center gap-2">
+
+  {/* Search */}
+  <div className="relative">
+    <button
+      onClick={() => {
+        setSearchOpen(!searchOpen)
+        setNotificationsOpen(false)
+      }}
+      className="w-11 h-11 rounded-full flex items-center justify-center text-[#241710] hover:bg-[#F7F5F1] transition-colors"
+      aria-label="Search"
+    >
+      <Search size={21} />
+    </button>
+
+    {searchOpen && (
+      <div className="absolute right-0 top-14 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-[#241710]/10 z-50 overflow-hidden">
+
+        <div className="p-4 border-b border-[#241710]/10">
+          <p className="font-semibold text-[#241710] mb-3">
+            Search Store
+          </p>
+
+          <div className="flex items-center gap-3 bg-[#F7F5F1] rounded-xl px-4 py-3">
+            <Search size={18} className="text-gray-400" />
+
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search products, orders, customers..."
+              className="bg-transparent outline-none text-sm w-full text-[#241710]"
+              autoFocus
+            />
+
+            <button
+              onClick={() => setSearchQuery('')}
+              className="text-xs text-gray-400 hover:text-[#B77945]"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div className="p-4">
+          {searchQuery.trim() ? (
+            <p className="text-sm text-gray-500">
+              Search for "{searchQuery}" will be connected to your store records in the next stage.
+            </p>
+          ) : (
+            <p className="text-xs text-gray-400">
+              Search across your store management pages.
+            </p>
+          )}
+        </div>
+
+      </div>
+    )}
+  </div>
+
   {/* Notifications */}
   <div className="relative">
     <button
-      onClick={() => setNotificationsOpen(!notificationsOpen)}
+      onClick={() => {
+        setNotificationsOpen(!notificationsOpen)
+        setSearchOpen(false)
+      }}
       className="relative w-11 h-11 rounded-full flex items-center justify-center text-[#241710] hover:bg-[#F7F5F1] transition-colors"
       aria-label="Notifications"
     >
@@ -231,12 +299,13 @@ function AdminLayout({ children }) {
     {notificationsOpen && (
       <div className="absolute right-0 top-14 w-80 bg-white rounded-2xl shadow-xl border border-[#241710]/10 z-50 overflow-hidden">
 
+        {/* Notification Heading */}
         <div className="px-5 py-4 border-b border-[#241710]/10 flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-[#241710]">
               Notifications
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-400 mt-1">
               You have 3 new notifications
             </p>
           </div>
@@ -250,12 +319,15 @@ function AdminLayout({ children }) {
           </button>
         </div>
 
+        {/* Notification Items */}
         <div className="divide-y divide-[#241710]/5">
 
-          <div className="p-4 flex gap-3 hover:bg-[#F7F5F1] transition-colors">
-            <div className="w-9 h-9 rounded-full bg-[#B77945]/15 text-[#B77945] flex items-center justify-center shrink-0">
+          {/* Notification 1 */}
+          <div className="px-5 py-4 flex items-start gap-3 hover:bg-[#F7F5F1]">
+            <div className="w-9 h-9 rounded-full bg-[#B77945]/10 flex items-center justify-center text-[#B77945] shrink-0">
               <ShoppingBag size={17} />
             </div>
+
             <div>
               <p className="text-sm font-medium text-[#241710]">
                 New order received
@@ -269,10 +341,12 @@ function AdminLayout({ children }) {
             </div>
           </div>
 
-          <div className="p-4 flex gap-3 hover:bg-[#F7F5F1] transition-colors">
-            <div className="w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+          {/* Notification 2 */}
+          <div className="px-5 py-4 flex items-start gap-3 hover:bg-[#F7F5F1]">
+            <div className="w-9 h-9 rounded-full bg-[#63734B]/10 flex items-center justify-center text-[#63734B] shrink-0">
               <Coffee size={17} />
             </div>
+
             <div>
               <p className="text-sm font-medium text-[#241710]">
                 Product updated
@@ -286,10 +360,12 @@ function AdminLayout({ children }) {
             </div>
           </div>
 
-          <div className="p-4 flex gap-3 hover:bg-[#F7F5F1] transition-colors">
-            <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+          {/* Notification 3 */}
+          <div className="px-5 py-4 flex items-start gap-3 hover:bg-[#F7F5F1]">
+            <div className="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
               <Users size={17} />
             </div>
+
             <div>
               <p className="text-sm font-medium text-[#241710]">
                 New customer registered
@@ -305,6 +381,7 @@ function AdminLayout({ children }) {
 
         </div>
 
+        {/* Notification Footer */}
         <div className="p-3 bg-[#F7F5F1] text-center">
           <p className="text-xs text-gray-500">
             Showing your latest notifications
@@ -314,6 +391,9 @@ function AdminLayout({ children }) {
       </div>
     )}
   </div>
+
+</div>
+
 
 </header>
 
